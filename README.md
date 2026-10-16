@@ -30,3 +30,6 @@ Repository `T-Philipp/gruppenplanung`, Branch `main`; Framework **Other**, Outpu
 Zehn automatisierte Tests für Datenmodell, Migration, Datenschutz-Codepfade und Kartenprojektion; zusätzlich JavaScript-Syntaxprüfung. Visuelle Browser-, Touch-, Drag-and-drop-, Druck- und Live-Deployment-Tests wurden auf ausdrücklichen Wunsch am 14.10.2026 verschoben. **Noch nicht visuell abgenommen.**
 
 Siehe [AI-HANDOFF.md](docs/AI-HANDOFF.md) für Architektur, Entscheidungen, Grenzen und die nächste Prüfrunde.
+
+## Als App installieren
+Manifest, Favicon, PNG-App-Icons (192/512), maskable Safe-Zone und Apple-Touch-Icon (180) sind enthalten. Unterstützende Browser bieten Installation im Browsermenü an; wenn beforeinstallprompt verfügbar ist, erscheint zusätzlich „App installieren“. Auf iPhone/iPad: Safari → Teilen → Zum Home-Bildschirm. Die App startet im eigenen Fenster und benötigt weiterhin eine Internetverbindung zum Laden. Kein Service Worker/Offline-Cache: Importierte Planungsdaten bleiben ausschließlich im Arbeitsspeicher. Vor dem Schließen lokal speichern.
