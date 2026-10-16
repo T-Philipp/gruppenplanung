@@ -30,13 +30,13 @@ Group: id String 1..8, overseerId, assistantId.
 Family: id, surname, group (leer=Pool), address, note, legacyName, lat, lon, mapLat, mapLon, members.
 Member: id, firstName, lastName (optional abweichender Nachname), status V/K/I/leer.
 Koordinaten Zahlen oder leerer String; immer als Paar. Originalkoordinaten lat/lon bleiben bei Marker-Verschiebung erhalten, mapLat/mapLon überschreiben nur die Darstellung. Editieren von Originalkoordinaten oder Reset entfernt den Versatz.
-IDs sind UUIDs; IDs der Familien und Personen müssen über die ganze Datei eindeutig sein. JSON-Import validiert und kopiert nur erlaubte Felder. Hinzufügen statt Ersetzen erzeugt neue IDs und legt importierte Familien in den Pool. Größenlimit 10 MB; max. 10.000 Familien, 999 Personen pro Familie.
+IDs sind UUIDs; IDs der Familien und Personen müssen über die ganze Datei eindeutig sein. JSON-Import validiert und kopiert nur erlaubte Felder. Import ersetzt immer die Planung; vorher erscheint ein kurzer Hinweis statt Bestätigungsdialog. Undo bleibt verfügbar. Größenlimit 10 MB; max. 10.000 Familien, 999 Personen pro Familie.
 
 Alte CSV benötigt Name und optional Anzahl, Adresse, Breitengrad, Längengrad, Notiz, Gruppe, Gruppenanzahl. UTF-8, Komma oder Semikolon, quoted multiline unterstützt. V1 unterstützt historisch 7/8 Gruppen. Namensaufteilung nutzt letzten Namensbestandteil als Familienname und Komma als Vornamen-Trennung; bei gemischten Familiennamen/mehrteiligen Nachnamen ist manuelle Prüfung erforderlich. Originaltitel bleibt zur Prüfung erhalten, Status bleibt unbekannt. Alte Freitext-Leitung wird nicht automatisch Personen zugeordnet. Keine automatische Klassifikation religiöser Aktivität.
 
 ## Kartenbetrieb
 https://tile.openstreetmap.org/{z}/{x}/{y}.png. OSM-Attribution sichtbar, normale Browser-Cache-Header respektieren, nur sichtbare Tiles, keine Offline-/Bulk-Downloads. Policy geprüft am 14.10.2026: https://operations.osmfoundation.org/policies/tiles/ . Bei intensiverer Nutzung passenden Provider evaluieren. Tile-Provider ändern erfordert aktuell Code/CSP-Änderung. Kartenfehler dürfen niemals Datenverlust verursachen.
-Marker eines Haushalts trägt Gruppenfarbe; ★ Aufseher, ◆ Gehilfe. Bei beiden gewinnt Stern, Titel zeigt beide. Auswahl/kurzer Klick zeigt Titel oberhalb. Marker hat fokussierbare Tastaturbewegung. Grenzen: keine Cluster, kein Pinch-Zoom, nur +/- Zoom, Weltumbruch/Datumsgrenze nicht optimiert. Wohnort-Koordinaten jenseits Mercator-Grenze werden für Anzeige geklemmt.
+Marker eines Haushalts trägt Gruppenfarbe; ★ Aufseher, ◆ Gehilfe. Bei beiden gewinnt Stern, Titel zeigt beide. Auswahl/kurzer Klick zeigt Titel oberhalb. Marker hat fokussierbare Tastaturbewegung. Grenzen: keine Cluster, kein Pinch-Zoom, Mausrad- und +/- Zoom, Weltumbruch/Datumsgrenze nicht optimiert. Wohnort-Koordinaten jenseits Mercator-Grenze werden für Anzeige geklemmt.
 
 ## Tools / Herkunft
 Implementiert mit Codex, Shell/Python-Dateierstellung, Node.js Tests und GitHub-Connector APIs für Tree/Commit/Ref. Vercel-Connector zur Prüfung des autorisierten Teams verwendet. Keine Zugangsdaten oder API-Keys im Projekt. Kein Framework/Buildsystem oder kostenpflichtiger Dienst erforderlich.
@@ -56,3 +56,7 @@ Nach Deployment mit ausschließlich synthetischen Testdaten:
 7. Karte: zunächst externe Tiles im Test abfangen/mock verwenden (OSM verbietet automatisiertes Bulk-Pan). Keine Requests vor Consent; erlaubte Requests enthalten keine Namen/Adressen. Farben/Layer, beide Leitungsrollen, mehrere Familien gleicher Position, Marker-Drag/Keyboard, Reset und Speichern.
 8. CSP, Konsole, Netzwerk: keine Datenübertragung, kein Telemetrie-/Vercel-Analytics-Skript. Keine echten Nutzerdaten in Testaufzeichnungen.
 9. Bei Bugfix wieder npm test + Syntaxcheck; Browserumfang nach konkretem Risiko begrenzen.
+
+## Update 2026-10-16
+JSON kann in jede Ansicht gezogen werden; Datei-Drag wird vom internen Familien-Drag getrennt. Vollständige Validierung vor Ersetzen, maximal eine Datei, 10 MB; fehlerhafte Dateien lassen die Planung bestehen. Gleichzeitige Importe: nur zuletzt gestarteter darf übernehmen. Import schließt Dialoge/Karte und setzt die Suche zurück. Datei-Auswahl unterstützt weiter CSV. Kein Anhängen mehr. Hinweis statt zusätzlicher Bestätigung, Undo verfügbar.
+Gruppenübersicht, Gesamtzähler und Druckvorschau zeigen P | V | K. Mausrad-Zoom bündelt Ereignisse auf 100 ms und hält den Ort unter dem Mauszeiger fest, Zoomgrenzen 2–19; Listener/Timer werden beim Schließen entfernt.

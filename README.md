@@ -3,13 +3,13 @@
 Private, allgemeine Gruppenplanung als statische Web-App. Keine Beispieldaten mit echten Personen, keine Datenbank, keine Anmeldung, keine automatische Speicherung. Personen und Planung existieren nur im Arbeitsspeicher des Tabs.
 
 ## Nutzung
-- CSV oder eine gespeicherte JSON-Planung importieren; alternativ Familien hinzufügen.
+- CSV oder eine gespeicherte JSON-Planung importieren; JSON auch direkt ins Fenster ziehen. Ein kurzer Hinweis informiert über das Ersetzen der aktuellen Planung. Fehlerhafte Dateien verändern nichts, „Rückgängig“ stellt die vorherige Planung wieder her.
 - Familienname, einzelne Vornamen und Status Verkündiger (V), Kind (K), Inaktiv (I) bearbeiten. Unbekannte Angaben bleiben als „?“ markiert.
-- 4 bis 8 Gruppen wählen. Familien per Drag-and-drop oder Auswahlfeld zuordnen.
+- Gruppen zeigen Personen (P), Verkündiger (V) und Kinder (K). 4 bis 8 Gruppen wählen. Familien per Drag-and-drop oder Auswahlfeld zuordnen.
 - Gruppenaufseher und Gehilfe aus den zugeordneten Mitgliedern wählen.
 - **Speichern** lädt eine vollständige JSON-Datei herunter. Diese beim nächsten Besuch wieder importieren. CSV ist ein älteres Importformat, kein zweites Speicherformat.
 - **Vorschau** zeigt nur Gruppen, Leitung und Familien; **Drucken / PDF** öffnet den Druckdialog.
-- **Auf Maps anzeigen** öffnet nach Zustimmung eine optionale Karte mit farbigen Gruppen-Layern. Koordinaten müssen vorhanden sein. Marker lassen sich ziehen oder fokussiert mit Pfeiltasten bewegen. Das verändert nur die gespeicherte Markerposition, nicht die Originalkoordinaten. ★ steht für Gruppenaufseher, ◆ für Gehilfen. Bei beiden Rollen in einer Familie zeigt der Marker ★; die Beschriftung enthält beide.
+- **Auf Maps anzeigen** öffnet nach Zustimmung eine optionale Karte mit farbigen Gruppen-Layern. Koordinaten müssen vorhanden sein. Mit dem Mausrad zum Mauszeiger zoomen. Marker lassen sich ziehen oder fokussiert mit Pfeiltasten bewegen. Das verändert nur die gespeicherte Markerposition, nicht die Originalkoordinaten. ★ steht für Gruppenaufseher, ◆ für Gehilfen. Bei beiden Rollen in einer Familie zeigt der Marker ★; die Beschriftung enthält beide.
 
 Die Karte lädt OpenStreetMap-Kacheln. IP-Adresse und Kartenausschnitt werden dabei extern sichtbar; Familiennamen, Adressen und Gruppendaten werden nicht übertragen. Ohne Öffnen der Karte gibt es keine Kartenanfragen. Keine Geocodierung, keine Kartenkonten, keine Erstellung externer Karten.
 
