@@ -38,5 +38,23 @@ function renderPreview(){$('printGroups').replaceChildren();state.groups.slice(0
 function view(which){$('workspace').hidden=which!=='work';document.querySelector('.top').hidden=which!=='work';$('presentation').hidden=which!=='preview';$('mapView').hidden=which!=='map';window.scrollTo(0,0);}
 $('preview').onclick=()=>{renderPreview();view('preview');};$('back').onclick=()=>view('work');$('print').onclick=()=>window.print();window.addEventListener('beforeprint',renderPreview);
 function openMap(){$('mapConsent').close();view('map');map?.destroy();map=createMap({state,colors,onMove:(id,lat,lon)=>change(()=>{const f=state.families.find(f=>f.id===id);f.mapLat=lat;f.mapLon=lon;})});}
-$('maps').onclick=()=>mapAllowed?openMap():$('mapConsent').showModal();$('allowMap').onclick=()=>{mapAllowed=true;openMap();};$('mapBack').onclick=()=>{map?.destroy();map=null;view('work');};$('fit').onclick=()=>map?.fit();$('zoomIn').onclick=()=>map?.zoom(1);$('zoomOut').onclick=()=>map?.zoom(-1);
+$('maps').onclick=()=>{mapRequest='overview';mapAllowed?openMap():$('mapConsent').showModal();};$('allowMap').onclick=()=>{mapAllowed=true;$('mapConsent').close();mapRequest==='picker'?openPositionPicker():openMap();};$('mapBack').onclick=()=>{map?.destroy();map=null;view('work');};$('fit').onclick=()=>map?.fit();$('zoomIn').onclick=()=>map?.zoom(1);$('zoomOut').onclick=()=>map?.zoom(-1);
+let mapRequest='overview',positionMap=null,selectedPosition=null;
+function openPositionPicker(){
+ const lat=Number($('lat').value.replace(',','.')),lon=Number($('lon').value.replace(',','.'));
+ const hasCoordinates=$('lat').value.trim()!==''&&$('lon').value.trim()!==''&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=85.05112878&&Math.abs(lon)<=180;
+ const fallback=state.families.find(f=>f.lat!==''&&f.lon!=='');
+ const draft={id:'position-draft',surname:'Position',members:[],group:'',lat:hasCoordinates?lat:(fallback?.lat??50),lon:hasCoordinates?lon:(fallback?.lon??10),mapLat:'',mapLon:''};
+ selectedPosition=null;$('applyPosition').disabled=true;$('positionDialog').showModal();
+ const choose=(latitude,longitude)=>{selectedPosition=[Number(latitude.toFixed(7)),Number(longitude.toFixed(7))];draft.lat=selectedPosition[0];draft.lon=selectedPosition[1];$('pickerInfo').textContent=`Breitengrad: ${draft.lat} · Längengrad: ${draft.lon}`;$('applyPosition').disabled=false;};
+ positionMap=createMap({state:{families:[draft],groups:[],groupCount:0},colors,ids:{map:'pickerMap',tiles:'pickerTiles',markers:'pickerMarkers',layers:'pickerLayers',mapInfo:'pickerInfo'},onPick:choose,onMove:(_id,latitude,longitude)=>choose(latitude,longitude)});
+ if(!hasCoordinates&&!fallback)positionMap.zoom(-12);
+ $('pickerInfo').textContent='Gewünschte Position anklicken oder den Marker verschieben.';
+}
+$('placeMarker').onclick=()=>{mapRequest='picker';mapAllowed?openPositionPicker():$('mapConsent').showModal();};
+$('pickerZoomIn').onclick=()=>positionMap?.zoom(1);$('pickerZoomOut').onclick=()=>positionMap?.zoom(-1);
+$('applyPosition').onclick=()=>{if(!selectedPosition)return;[$('lat').value,$('lon').value]=selectedPosition;resetPosition=true;$('positionDialog').close();};
+$('positionDialog').addEventListener('close',()=>{positionMap?.destroy();positionMap=null;selectedPosition=null;});
+// Close only when the gesture starts and finishes on the backdrop, not after dragging out of a form.
+for(const dialog of document.querySelectorAll('dialog')){let startedOutside=false;const outside=e=>{const b=dialog.getBoundingClientRect();return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom;};dialog.addEventListener('pointerdown',e=>{startedOutside=e.target===dialog&&outside(e);});dialog.addEventListener('click',e=>{if(startedOutside&&e.target===dialog&&outside(e))dialog.close();startedOutside=false;});dialog.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();dialog.close();});}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){map?.destroy();map=null;view('work');}});render();

@@ -63,3 +63,7 @@ Gruppenübersicht, Gesamtzähler und Druckvorschau zeigen P | V | K. Mausrad-Zoo
 
 ## Installierbare Web-App (2026-10-16)
 Manifest /manifest.webmanifest mit stabiler id /, start_url /, scope /, display standalone; #121212 Theme/Splash. Favicon SVG + ICO, PNG 192/512 (any maskable, Grafik innerhalb zentraler Safe-Zone), Apple Touch 180. Neun cyanfarbene Felder bilden das vorhandene Raster-Logo als fontunabhängige Grafik nach. pwa.js zeigt Installationsbutton nur bei beforeinstallprompt; appinstalled blendet ihn aus. Browser ohne Event verwenden ihr eigenes Menü. Bewusst kein Service Worker und keine neue Cache-/Speicherberechtigung: Installation benötigt keinen Offline-Modus. CSP connect-src bleibt none. Installation/OS-Icon-Darstellung noch nicht auf Geräten praktisch getestet.
+
+## Update: Koordinaten-Picker und Dialoge (2026-10-16)
+Eigener Installationsbutton und beforeinstallprompt-Unterdrückung entfernt; Browser übernimmt Installation. pwa.js bleibt als leerer Kompatibilitätspfad für zuvor geladene HTML-Versionen.
+Familieneditor öffnet nach bestehender OSM-Zustimmung einen verschachtelten Karten-Dialog. createMap akzeptiert IDs und onPick. Picker arbeitet ausschließlich mit einem flüchtigen Positionsentwurf; weder Klick noch Abbrechen mutieren die Planung. Übernehmen füllt lat/lon und markiert bestehenden Kartenversatz zur Entfernung beim Familien-Speichern. Dialog-close zerstört Listener/Timer. Klick auf Backdrop (Beginn und Ende außerhalb) oder Escape schließt Dialoge. Keine Adresssuche/Geocodierung.
