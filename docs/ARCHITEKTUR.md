@@ -7,7 +7,8 @@
 - Jedes Laden startet leer; aus dem Verlaufs-Cache wiederhergestellte Seiten werden neu geladen.
 - „Speichern“ erzeugt ausschließlich einen lokalen JSON-Download. Bei ungespeicherten Änderungen warnt der Browser beim Schließen (browserabhängig).
 - Die Karte lädt erst nach ausdrücklicher Zustimmung. OSM erhält IP-Adresse und Kachelkoordinaten, keine Personen- oder Gruppendaten. Keine Geocodierung, keine Karten-Konten.
-- CSP: `connect-src 'none'`; als externe Bildquelle nur `tile.openstreetmap.org`. Referrer-Policy `strict-origin-when-cross-origin` (OSM erwartet einen Referer; er enthält nur die App-Adresse).
+- CSP: `connect-src 'none'`; als externe Bildquelle nur `tile.openstreetmap.org`; `style-src 'self'` ohne `'unsafe-inline'` (Stile per JS nur über `element.style`, nie als `style`-Attribut oder `<style>`). Referrer-Policy `strict-origin-when-cross-origin` (OSM erwartet einen Referer; er enthält nur die App-Adresse).
+- Weitere Header in `vercel.json`: HSTS (zwei Jahre, `includeSubDomains`, kein `preload`), `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy` und `Cross-Origin-Resource-Policy` je `same-origin`, Permissions-Policy sperrt alle ungenutzten Geräte- und Browser-Funktionen.
 - Alle Texte werden per `textContent` gesetzt, nie als HTML.
 
 ## Datenformat Version 2

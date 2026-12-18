@@ -41,6 +41,9 @@ describe('Datenschutz', () => {
     expect(csp).toContain("connect-src 'none'")
     expect(csp).toContain("img-src 'self' https://tile.openstreetmap.org")
     expect(csp).toContain("script-src 'self'")
+    // Stile nur aus eigenen Dateien und per CSSOM (element.style), nie inline.
+    expect(csp).toContain("style-src 'self';")
+    expect(csp).not.toContain("'unsafe-inline'")
   })
 })
 
